@@ -22,8 +22,8 @@ objectives:
 | **Balanced** | `splytters.balanced` | Matches the distributions of the training and test splits | Fair evaluation without accidental distribution shift |
 
 Every splitter takes an embedding matrix of shape `(n_samples, dim)` (a NumPy
-array, a list, a pandas object or a torch tensor) and returns arrays of integer
-indices, so it works with any data that you can embed: text, images, audio or
+array, a list, a pandas object, or a torch tensor) and returns arrays of integer
+indices, so it works with any data that you can embed: text, images, audio, or
 tabular rows.
 
 ## Installation
@@ -32,9 +32,9 @@ tabular rows.
 pip install splytters
 ```
 
-The core install depends only on NumPy, SciPy and scikit-learn, and it includes
+The core install depends only on NumPy, SciPy, and scikit-learn, and it includes
 every splitter. Optional extras add the dependencies for the sorters, the
-built-in embedders and the demos:
+built-in embedders, and the demos:
 
 ```bash
 pip install "splytters[text]"       # text sorters (torch, transformers, py-readability-metrics, wordfreq, pysbd)
@@ -114,7 +114,7 @@ cross_validate(LogisticRegression(), X, y, cv=cv)
 X_tr, X_te, y_tr, y_te = adversarial_train_test_split(X, y, embeddings=X)
 ```
 
-Three helpers split pandas, PyTorch and Hugging Face datasets. Each one imports
+Three helpers split pandas, PyTorch, and Hugging Face datasets. Each one imports
 its library only when it is called:
 
 ```python
@@ -169,10 +169,10 @@ ids), `deduplicated_split` (near-duplicates found from the embeddings)
 ![Supervised splitters on labeled 2D distributions](https://raw.githubusercontent.com/gxlarson/splytters/main/docs/supervised.png)
 
 `splytters` also exports a `random_split` baseline and utilities such as
-`compute_pairwise_distances`, `compute_split_similarity` and
+`compute_pairwise_distances`, `compute_split_similarity`, and
 `cluster_embeddings`.
 
-In each figure, each row is a 2D distribution (unimodal, moons, spirals, rings
+In each figure, each row is a 2D distribution (unimodal, moons, spirals, rings,
 and others), and each column is a splitter. Blue points are in the training
 split and orange points are in the test split. In the supervised figure, the
 shape of each marker shows its class, and the blob distributions have
@@ -189,10 +189,10 @@ curriculum splits, for example with the easy samples in training and the hard
 samples in test.
 
 - **`embedding_sorters`**: `distance_to_mean`, `mahalanobis_distance_to_mean`, `distance_to_nearest_neighbor`, `local_density`, `outlier_score`, `knn_label_disagreement` (label-aware)
-- **`text_sorters`**: length, readability, perplexity, lexical diversity, vocabulary rarity, sentence count and gzip complexity
-- **`image_sorters`**: brightness, contrast, color variance, compression ratio, frequency content and sharpness
-- **`audio_sorters`**: loudness, spectral features, MFCCs, rhythm and quality metrics
-- **`tabular_sorters`**: column-level and row-level metrics, categorical columns and sorting by several columns
+- **`text_sorters`**: length, readability, perplexity, lexical diversity, vocabulary rarity, sentence count, and gzip complexity
+- **`image_sorters`**: brightness, contrast, color variance, compression ratio, frequency content, and sharpness
+- **`audio_sorters`**: loudness, spectral features, MFCCs, rhythm, and quality metrics
+- **`tabular_sorters`**: column-level and row-level metrics, categorical columns, and sorting by several columns
 
 ```python
 from splytters.sorters import distance_to_mean
@@ -233,7 +233,7 @@ pytest
 ## Contributing
 
 [CONTRIBUTING.md](CONTRIBUTING.md) describes the development setup, the
-conventions and the pre-commit hooks (gitleaks secret scanning and ruff) to
+conventions, and the pre-commit hooks (gitleaks secret scanning and ruff) to
 install before your first commit.
 
 ## Project layout

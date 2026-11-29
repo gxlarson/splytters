@@ -77,7 +77,7 @@ scores = cross_validate(LogisticRegression(), X, y, cv=cv)
 ![Balanced splits](bal.png)
 </div>
 
-Each row is a 2D distribution (unimodal, moons, spirals, rings and others), and
+Each row is a 2D distribution (unimodal, moons, spirals, rings, and others), and
 each column is a splitter. Blue points are in the training split and orange
 points are in the test split.
 
