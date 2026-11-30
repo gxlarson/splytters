@@ -6,6 +6,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-11-29
+
+Fixes to four sorters, a torch bound for the `[text]` and `[embedders]` extras,
+and new documentation pages (end-to-end examples and a sorter gallery). The
+scores and rankings of `vocabulary_rarity` change (see **Changed**), and so do
+those of `mahalanobis_distance_to_mean` when there are no more samples than
+dimensions (see **Fixed**).
+
 ### Changed
 - `vocabulary_rarity` scores each word as `8 - zipf_frequency(word)` instead
   of `1 - word_frequency(word)`, so scores and rankings change. The old linear
@@ -25,7 +33,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   errors, such as missing NLTK tokenizer data, now propagate instead of
   scoring every text as `inf` (#84).
 - `mahalanobis_distance_to_mean` no longer puts every sample at the same
-  distance when there are fewer samples than dimensions. In that case it uses
+  distance when there are no more samples than dimensions. In that case it uses
   the Ledoit-Wolf shrinkage estimate of the covariance and warns. Results with
   more samples than dimensions are unchanged (#84).
 - `list_sorters()` no longer lists the helpers `dist_euclidean` and
@@ -363,7 +371,8 @@ The original repository before the scikit-learn API alignment and PyPI
 packaging: adversarial / overlap / balanced splitters, per-modality sorters,
 embedders, demos, and the pytest suite.
 
-[Unreleased]: https://github.com/gxlarson/splytters/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/gxlarson/splytters/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/gxlarson/splytters/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/gxlarson/splytters/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/gxlarson/splytters/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/gxlarson/splytters/compare/v0.1.1...v0.2.0
