@@ -11,7 +11,7 @@ train_idx, test_idx = cluster_split(X, train_size=0.7, random_state=42)
 
 ## Available splitters and sorters
 
-The following functions list every splitter, sorter and embedder:
+The following functions list every splitter, sorter, and embedder:
 
 ```python
 import splytters
@@ -35,7 +35,7 @@ A custom splitter is any callable that matches the `splytters.Splitter` type: it
 takes an embeddings array (with `train_size` and `random_state`) and returns a
 `(train_indices, test_indices)` pair of integer arrays. A custom splitter can be
 used wherever a splitter is accepted, including `SplytterSplit`,
-`splytter_train_test_split` and the interop helpers:
+`splytter_train_test_split`, and the interop helpers:
 
 ```python
 from splytters import Splitter, splytter_train_test_split
@@ -142,7 +142,7 @@ train_idx, test_idx = sorted_stratified_split(
 ## Tips
 
 - **Report a random split too.** Show results on `random_split` next to any
-  other split, with the splitter, its parameters and the seeds, so that readers
+  other split, with the splitter, its parameters, and the seeds, so that readers
   can see how much the split changed the result.
 - **`minority_grow_split` depends on `n_clusters`.** With few clusters and many
   classes, nearly every sample is a per-cluster minority, the seed is much
@@ -161,8 +161,8 @@ train_idx, test_idx = sorted_stratified_split(
 
 `split_report` measures how different the training and test splits are. It
 reports the centroid distance, coverage, cluster leakage, MMD, energy distance,
-mean Wasserstein distance and mean KS statistic, and the shift in the label
-distribution if you pass `y`. `compare_splitters` runs several splitters and
+mean Wasserstein distance, mean KS statistic, and, if you pass `y`, the shift
+in the label distribution. `compare_splitters` runs several splitters and
 tabulates the results.
 
 ```python
@@ -174,7 +174,7 @@ report = split_report(X, train_idx, test_idx, y=labels)
 ## scikit-learn integration
 
 - **`SplytterSplit`**: a `BaseCrossValidator` that can be passed as `cv=` to
-  `cross_validate`, `GridSearchCV` and other scikit-learn functions.
+  `cross_validate`, `GridSearchCV`, and other scikit-learn functions.
 - **`splytter_train_test_split`** and the family wrappers
   **`adversarial_/overlap_/balanced_train_test_split`** mirror
   `sklearn.model_selection.train_test_split`: for inputs `a, b` they return
@@ -183,7 +183,7 @@ report = split_report(X, train_idx, test_idx, y=labels)
 ## Framework interop
 
 The following helpers import their dependencies lazily, so the core install does
-not require pandas, torch or `datasets`:
+not require pandas, torch, or `datasets`:
 
 - **`split_dataframe`** (pandas): splits the rows of a `DataFrame`, given one
   embedding per row
