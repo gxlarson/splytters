@@ -6,13 +6,17 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [0.4.0] — 2026-11-29
+## [0.4.0] — 2026-12-01
 
 Fixes to four sorters, a torch bound for the `[text]` and `[embedders]` extras,
 and new documentation pages (end-to-end examples and a sorter gallery). The
 scores and rankings of `vocabulary_rarity` change (see **Changed**), and so do
 those of `mahalanobis_distance_to_mean` when there are no more samples than
 dimensions (see **Fixed**).
+
+### Added
+- The README has a Citation section, and `CITATION.cff` names the arXiv paper
+  (Larson and Shah, 2026, arXiv:2611.40376) as the preferred citation.
 
 ### Changed
 - `vocabulary_rarity` scores each word as `8 - zipf_frequency(word)` instead
