@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+- `categorical_rarity` scores each row as `1 - frequency` of its category
+  instead of the frequency, so a higher score means rarer, as with every other
+  sorter. Missing values score 1.0 instead of 0.0. Rankings do not change in
+  either direction; only the score values do (#84).
+
 ## [0.4.0] — 2026-12-01
 
 Fixes to four sorters, a torch bound for the `[text]` and `[embedders]` extras,

@@ -27,7 +27,7 @@ Not planned: **Polars** input. Splitters take embedding arrays, so a polars user
 - [x] **Split-quality report** — `split_report` / `compare_splitters` (`splytters/report.py`): geometric + cluster-leakage + MMD/energy/Wasserstein/KS + label-shift metrics.
 - [x] **Heavy-modality test drift** — fixed for the latest librosa/transformers/NLTK; also fixed two broken data generators (loudness/frequency fixtures) and a swallowed `ValueError` in `readability_score`. `readability_score` now scores only too-short texts as `inf` and lets other errors, such as missing NLTK data, propagate (#89).
 - [x] **Docs site** — Material for MkDocs (`mkdocs.yml`, `docs/`) with a docstring-driven API reference via `mkdocstrings`, end-to-end examples (`docs/examples/`) and a generated sorter gallery. Hosted on Read the Docs (https://splytters.readthedocs.io, configured by `.readthedocs.yaml`); `.github/workflows/docs.yml` only checks that `mkdocs build --strict` succeeds. Build locally with `pip install -e ".[docs]" && mkdocs serve`.
-- [ ] **Sorter fixes** — items 2–4 of #84: `vocabulary_rarity` barely separates rare from common words, `mahalanobis_distance_to_mean` returns equal distances when there are fewer samples than dimensions, and `categorical_rarity` reports frequency rather than rarity. Items 2 and 4 change scores, so they need a changelog note.
+- [x] **Sorter fixes** — items 2–4 of #84: `vocabulary_rarity` now uses a log scale and `mahalanobis_distance_to_mean` handles fewer samples than dimensions (both in 0.4.0), and `categorical_rarity` scores rarity (`1 - frequency`) instead of frequency.
 - [ ] **Zenodo DOI** — archive a tagged release; fill `doi:` in `CITATION.cff` + README badge.
 
 ## Research

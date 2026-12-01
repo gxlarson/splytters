@@ -353,31 +353,23 @@ def categorical_rarity(
         low_first: if True, common categories first; if False, rare categories first
 
     Returns:
-        List of (index, frequency) tuples sorted by category frequency.
-        Higher frequency = more common.
-
-    Note:
-        Unlike most sorters (whose ``score`` is a difficulty/rarity measure
-        where ``low_first`` orders ascending), the score here is *frequency*
-        (high = common). ``low_first=True`` therefore orders by commonness —
-        common categories first — which is the natural "train on common,
-        test on rare" direction for an adversarial split.
+        List of (index, rarity) tuples sorted by rarity, where rarity is
+        ``1 - frequency`` of the row's category: 0 for a category that fills
+        the whole column, near 1 for a rare one. Missing values score 1.0
+        (rarest).
     """
-    # Compute value counts as frequencies
     value_counts = df[column].value_counts(normalize=True)
 
     scores = []
     for idx in df.index:
         value = df.loc[idx, column]
         if pd.isna(value):
-            freq = 0.0  # Treat NaN as rarest
+            rarity = 1.0  # Treat NaN as rarest
         else:
-            freq = value_counts.get(value, 0.0)
-        scores.append((idx, freq))
+            rarity = 1.0 - float(value_counts.get(value, 0.0))
+        scores.append((idx, rarity))
 
-    # Note: low_first=True means common first (high frequency first)
-    # So we reverse the logic
-    scores.sort(key=lambda p: p[1], reverse=low_first)
+    scores.sort(key=lambda p: p[1], reverse=not low_first)
     return scores
 
 
