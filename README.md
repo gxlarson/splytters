@@ -223,6 +223,21 @@ TREC to measure which text sorters rank the questions by difficulty.
 The [documentation](https://splytters.readthedocs.io) contains a guide and the
 API reference.
 
+## Citation
+
+If you use `splytters` in your research, please cite the paper that describes
+it, [Splytters: A Python Library for Adversarial Data Splits](https://arxiv.org/abs/2611.40376):
+
+```bibtex
+@article{larson2026splytters,
+  title={Splytters: A Python Library for Adversarial Data Splits},
+  author={Larson, Stefan and Shah, Kirtan},
+  journal={arXiv preprint arXiv:2611.40376},
+  year={2026},
+  url={https://arxiv.org/abs/2611.40376}
+}
+```
+
 ## Tests
 
 ```bash

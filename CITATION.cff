@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use splytters in your research, please cite it as below."
+message: "If you use splytters in your research, please cite the paper below."
 title: "splytters: Embedding-based train/test splitting beyond random splits"
 abstract: >-
   splytters provides train/test splitting algorithms that operate on embeddings
@@ -26,6 +26,19 @@ keywords:
   - model-evaluation
   - robustness
   - machine-learning
+preferred-citation:
+  type: article
+  title: "Splytters: A Python Library for Adversarial Data Splits"
+  authors:
+    - family-names: Larson
+      given-names: Stefan
+      affiliation: Vanderbilt University
+    - family-names: Shah
+      given-names: Kirtan
+      affiliation: AxiosPoint
+  journal: "arXiv preprint arXiv:2611.40376"
+  year: 2026
+  url: "https://arxiv.org/abs/2611.40376"
 # After archiving a release on Zenodo, add the DOI here and update README badge:
 # doi: 10.5281/zenodo.XXXXXXX
 references:
