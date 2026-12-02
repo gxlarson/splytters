@@ -312,13 +312,26 @@ class TestCategoricalRarity:
             'category': ['A', 'A', 'A', 'B', 'C']
         })
 
-    def test_common_has_higher_frequency(self, df):
-        """Common categories should have higher frequency."""
+    def test_rare_has_higher_rarity(self, df):
+        """Rare categories should score higher than common ones."""
         results = categorical_rarity(df, 'category')
-        scores = {idx: freq for idx, freq in results}
+        scores = {idx: rarity for idx, rarity in results}
         # A appears 3 times, B once, C once
-        assert scores[0] > scores[3]  # A > B
-        assert scores[0] > scores[4]  # A > C
+        assert scores[3] > scores[0]  # B > A
+        assert scores[4] > scores[0]  # C > A
+
+    def test_score_is_one_minus_frequency(self, df):
+        """The score is 1 - the category's share of the column."""
+        scores = dict(categorical_rarity(df, 'category'))
+        assert scores[0] == pytest.approx(0.4)  # A: 3 of 5
+        assert scores[3] == pytest.approx(0.8)  # B: 1 of 5
+
+    def test_scores_ascend_when_low_first(self, df):
+        """low_first=True orders scores ascending, like other sorters."""
+        values = [s for _, s in categorical_rarity(df, 'category', low_first=True)]
+        assert values == sorted(values)
+        values = [s for _, s in categorical_rarity(df, 'category', low_first=False)]
+        assert values == sorted(values, reverse=True)
 
     def test_orders_common_first(self, df):
         """Common categories should come first when low_first=True."""
@@ -612,10 +625,10 @@ class TestEdgeCases:
     # --- NaN in categorical sorters ---
 
     def test_categorical_rarity_nan(self):
-        """NaN categories are treated as rarest (freq 0)."""
+        """NaN categories are treated as rarest (rarity 1)."""
         df = pd.DataFrame({'cat': ['A', 'A', 'B', None]})
         scores = dict(categorical_rarity(df, 'cat'))
-        assert scores[3] == 0.0
+        assert scores[3] == 1.0
 
     def test_feature_entropy_nan(self):
         """NaN categorical cells are treated as very rare."""

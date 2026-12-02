@@ -115,7 +115,7 @@ Sorters that rank by one column use `income` (numeric) or `city` (categorical).
 
 | Sorter | Order, lowest score first |
 |---|---|
-| `categorical_rarity` | R1 (0.6) → R2 (0.6) → R4 (0.6) → R6 (0.6) → R8 (0.6) → R10 (0.6) → R3 (0.3) → R5 (0.3) → R7 (0.3) → R9 (0.1) |
+| `categorical_rarity` | R1 (0.4) → R2 (0.4) → R4 (0.4) → R6 (0.4) → R8 (0.4) → R10 (0.4) → R3 (0.7) → R5 (0.7) → R7 (0.7) → R9 (0.9) |
 | `column_absolute_zscore` | R6 (0.251) → R8 (0.281) → R3 (0.298) → R9 (0.308) → R1 (0.328) → R2 (0.341) → R5 (0.351) → R4 (0.501) → R10 (2.66) → R7 (inf) |
 | `column_rank` | R4 (11.1) → R5 (22.2) → R2 (33.3) → R1 (44.4) → R9 (55.6) → R3 (66.7) → R8 (77.8) → R6 (88.9) → R10 (100) → R7 (inf) |
 | `column_value` | R4 (0) → R5 (4.5e+04) → R2 (4.8e+04) → R1 (5.2e+04) → R9 (5.8e+04) → R3 (6.1e+04) → R8 (6.6e+04) → R6 (7.5e+04) → R10 (9.5e+05) → R7 (nan) |
