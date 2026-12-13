@@ -6,6 +6,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- `tests/test_paper.py` runs the code listings of the splytters paper as
+  printed and checks the behavior the paper describes, so that the paper and
+  the API cannot drift apart unnoticed.
+
 ### Changed
 - `categorical_rarity` scores each row as `1 - frequency` of its category
   instead of the frequency, so a higher score means rarer, as with every other
