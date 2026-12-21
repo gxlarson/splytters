@@ -85,8 +85,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/gxlarson/splytters"
+Homepage = "https://splytters.com"
 Repository = "https://github.com/gxlarson/splytters"
+Documentation = "https://splytters.readthedocs.io/en/latest/"
+Paper = "https://arxiv.org/abs/2611.40376"
 Issues = "https://github.com/gxlarson/splytters/issues"
 
 [tool.setuptools]

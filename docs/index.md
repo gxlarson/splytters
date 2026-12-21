@@ -2,7 +2,8 @@
 
 **Embedding-based data splits for model robustness testing.** `splytters`
 provides adversarial, overlap, and distribution-balanced train-test splits, with
-an API aligned with scikit-learn.
+an API aligned with scikit-learn. Interactive visualizations and examples are
+available at [splytters.com](https://splytters.com).
 
 Standard random splits assume that the training and test data are drawn from
 the same distribution. `splytters` controls how similar the training and test
