@@ -221,6 +221,16 @@ train_idx, test_idx = sorted_stratified_split(ranking, y, train_size=0.7)
 `demos/trec_sorter_experiment.py` trains a linear SVM on curriculum splits of
 TREC to measure which text sorters rank the questions by difficulty.
 
+## Agent skill
+
+Coding agents (Claude Code, Codex, Cursor, Antigravity) can install the `splytters` skill directly from this repository:
+
+```bash
+npx skills add gxlarson/splytters
+```
+
+Plain-text documentation (`llms-full.txt`), `skill.md`, and a JSON API catalog are also available at [splytters.com/#agents](https://splytters.com/#agents).
+
 ## Documentation
 
 The [documentation](https://splytters.readthedocs.io) contains a guide and the
