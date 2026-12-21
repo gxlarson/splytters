@@ -18,7 +18,7 @@ authors:
 version: 0.4.0
 license: MIT
 repository-code: "https://github.com/gxlarson/splytters"
-url: "https://github.com/gxlarson/splytters"
+url: "https://splytters.com"
 keywords:
   - train-test-split
   - adversarial-splits

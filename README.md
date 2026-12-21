@@ -1,6 +1,8 @@
 # splytters
 
 [![PyPI](https://img.shields.io/pypi/v/splytters.svg)](https://pypi.org/project/splytters/)
+[![Website](https://img.shields.io/badge/Website-splytters.com-1D4ED8)](https://splytters.com)
+[![arXiv](https://img.shields.io/badge/arXiv-2611.40376-b31b1b.svg)](https://arxiv.org/abs/2611.40376)
 [![CI](https://github.com/gxlarson/splytters/actions/workflows/ci.yml/badge.svg)](https://github.com/gxlarson/splytters/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/gxlarson/splytters/branch/main/graph/badge.svg)](https://codecov.io/gh/gxlarson/splytters)
 [![Docs](https://readthedocs.org/projects/splytters/badge/?version=latest)](https://splytters.readthedocs.io/en/latest/)
@@ -8,7 +10,8 @@
 [![Python](https://img.shields.io/pypi/pyversions/splytters.svg)](https://pypi.org/project/splytters/)
 [![Code style: Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
-**Embedding-based data splits for model robustness testing.**
+**Embedding-based data splits for model robustness testing.** Interactive
+visualizations and examples are available at [splytters.com](https://splytters.com).
 
 A random split measures how a model performs on test data that is drawn from the
 same distribution as its training data. `splytters` controls how similar the
